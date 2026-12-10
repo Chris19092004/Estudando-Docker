@@ -24,7 +24,7 @@ Cada projeto fica em sua própria pasta, com tudo o que é necessário para cons
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/<seu-usuario>/Estudando-Docker.git
+   git clone https://github.com/Chris19092004/Estuando-Docker.git
    cd Estudando-Docker
    ```
 
