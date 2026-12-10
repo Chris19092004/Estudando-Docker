@@ -1,0 +1,81 @@
+COMO RODAR ESTE PROJETO
+=======================
+
+Este projeto sobe um site simples (index.html e style.css) em um container
+Docker, usando a imagem do Nginx.
+
+
+O QUE VOCÊ PRECISA
+------------------
+
+- Docker instalado e em execução.
+  Para conferir, rode no terminal:
+
+      docker --version
+
+  Se o comando não for reconhecido, instale o Docker seguindo o guia oficial:
+  https://docs.docker.com/get-started/get-docker/
+
+
+PASSO A PASSO
+-------------
+
+1. Baixe o projeto e entre na pasta dele (a que contém o Dockerfile,
+   o index.html e o style.css):
+
+      git clone <URL-DO-REPOSITORIO>
+      cd <PASTA-DO-PROJETO>
+
+2. Construa a imagem:
+
+      docker build -t meu-site .
+
+3. Rode o container:
+
+      docker run -d -p 8080:80 --name meu-site meu-site
+
+4. Abra o navegador em:
+
+      http://localhost:8080
+
+   A página do projeto deve aparecer no lugar da página padrão do Nginx.
+
+
+COMO PARAR E LIMPAR
+-------------------
+
+Parar e remover o container:
+
+      docker stop meu-site
+      docker rm meu-site
+
+Remover a imagem (opcional):
+
+      docker rmi meu-site
+
+
+PROBLEMAS COMUNS
+----------------
+
+- "port is already allocated" ou "address already in use":
+  a porta 8080 já está em uso no seu computador. Use outra porta, por exemplo:
+
+      docker run -d -p 8081:80 --name meu-site meu-site
+
+  e acesse http://localhost:8081.
+
+- "permission denied" ao rodar o Docker no Linux:
+  rode os comandos com sudo, ou adicione seu usuário ao grupo "docker".
+
+- "container name is already in use":
+  já existe um container com esse nome. Remova-o com:
+
+      docker rm -f meu-site
+
+- Alterou o index.html ou o style.css e a página não mudou:
+  os arquivos ficam dentro da imagem, então é preciso reconstruir e recriar
+  o container:
+
+      docker rm -f meu-site
+      docker build -t meu-site .
+      docker run -d -p 8080:80 --name meu-site meu-site
