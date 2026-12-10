@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site em container | Docker + Nginx</title>
+  <meta name="description" content="Site simples feito com Docker usando um Dockerfile, Nginx, HTML e CSS.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D63ED'/%3E%3Crect x='6' y='8' width='6' height='6' fill='white'/%3E%3Crect x='13' y='8' width='6' height='6' fill='white'/%3E%3Crect x='6' y='15' width='6' height='6' fill='white'/%3E%3Crect x='13' y='15' width='6' height='6' fill='white'/%3E%3Crect x='20' y='15' width='6' height='6' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <p class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="4" y="6" width="6" height="6"/>
+          <rect x="11" y="6" width="6" height="6"/>
+          <rect x="4" y="13" width="6" height="6"/>
+          <rect x="11" y="13" width="6" height="6"/>
+          <rect x="18" y="13" width="6" height="6"/>
+          <rect x="4" y="20" width="20" height="4"/>
+        </svg>
+        Docker + Nginx
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1>Este site está rodando dentro de um container.</h1>
+          <p class="lead">
+            Ele foi feito com Docker usando um Dockerfile, HTML e CSS.
+            O Nginx serve estes dois arquivos no lugar da página padrão.
+          </p>
+        </div>
+
+        <figure class="code-card">
+          <figcaption>Dockerfile</figcaption>
+<pre><code><span class="cm"># syntax=docker/dockerfile:1</span>
+
+<span class="kw">FROM</span> nginx
+
+<span class="kw">COPY</span> index.html style.css /usr/share/nginx/html/</code></pre>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section">
+      <h2>Como o site chegou até aqui</h2>
+      <ol class="steps">
+        <li>
+          <h3>Escrever o Dockerfile</h3>
+          <p>Parte da imagem oficial do Nginx e, em um único <code>COPY</code>, leva o <code>index.html</code> e o <code>style.css</code> para a pasta que ele serve.</p>
+        </li>
+        <li>
+          <h3>Construir a imagem</h3>
+          <p>O Docker empacota o Nginx e os arquivos do site em uma imagem.</p>
+          <code class="cmd">docker build -t meu-site .</code>
+        </li>
+        <li>
+          <h3>Rodar o container</h3>
+          <p>O Nginx passa a servir esta página na porta 8080 do seu computador.</p>
+          <code class="cmd">docker run -d -p 8080:80 meu-site</code>
+        </li>
+      </ol>
+    </section>
+
+    <section class="container section">
+      <h2>Por que este projeto é interessante</h2>
+      <p class="section-intro">
+        Ele é pequeno de propósito: com poucas linhas dá para ver o ciclo
+        completo de uma imagem Docker, do arquivo até o navegador.
+      </p>
+      <ul class="skills">
+        <li>
+          <h3>Dockerfile escrito do zero</h3>
+          <p>Montado a partir da documentação oficial. Da diretiva <code>syntax</code> na primeira linha ao <code>COPY</code> final, cada linha tem uma razão de existir.</p>
+        </li>
+        <li>
+          <h3>Imagem base oficial</h3>
+          <p>O <code>FROM nginx</code> parte da imagem oficial do Docker Hub. Não é preciso instalar nem configurar o servidor na mão.</p>
+        </li>
+        <li>
+          <h3>Site dentro da imagem</h3>
+          <p>O <code>COPY</code> grava o site na própria imagem. Quem rodar essa imagem, em qualquer máquina, recebe exatamente a mesma página.</p>
+        </li>
+        <li>
+          <h3>Build e execução separados</h3>
+          <p>O <code>docker build</code> gera a imagem uma vez, e o <code>docker run</code> cria containers a partir dela, publicando a porta com <code>-p</code>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="container section">
+      <h2>Feito com</h2>
+      <dl class="stack">
+        <div>
+          <dt>Docker</dt>
+          <dd>Empacota e executa o site em um container.</dd>
+        </div>
+        <div>
+          <dt>Nginx</dt>
+          <dd>Servidor web que entrega os arquivos.</dd>
+        </div>
+        <div>
+          <dt>HTML</dt>
+          <dd>Estrutura e conteúdo da página.</dd>
+        </div>
+        <div>
+          <dt>CSS</dt>
+          <dd>Cores, tipografia e layout.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Projeto de estudo com Docker, Dockerfile e Nginx.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

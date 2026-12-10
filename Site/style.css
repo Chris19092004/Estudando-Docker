@@ -1,0 +1,326 @@
+:root {
+  --docker-blue: #1d63ed;
+  --docker-navy: #0b2a66;
+  --docker-ink: #0f1f3d;
+  --docker-sky: #e8f0fe;
+  --docker-line: #c9d8f5;
+  --white: #ffffff;
+  --code-keyword: #8fb8ff;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--docker-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* Topo */
+
+.hero {
+  background: var(--docker-blue);
+  color: var(--white);
+  padding: 1.75rem 0 4rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  fill: var(--white);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-weight: 800;
+  max-width: 14ch;
+}
+
+.lead {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Cartão com o Dockerfile */
+
+.code-card {
+  margin: 0;
+  background: var(--docker-navy);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1.25rem 2.5rem rgba(5, 20, 60, 0.35);
+}
+
+.code-card figcaption {
+  padding: 0.7rem 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--white);
+}
+
+.code-card code {
+  font-size: inherit;
+}
+
+.kw {
+  color: var(--code-keyword);
+  font-weight: 700;
+}
+
+.cm {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Seções */
+
+.section {
+  padding-top: 4rem;
+}
+
+.section:last-child {
+  padding-bottom: 4rem;
+}
+
+.section h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--docker-navy);
+}
+
+/* Passos */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--docker-sky);
+  border: 1px solid var(--docker-line);
+  border-radius: 0.75rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--docker-blue);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.steps h3 {
+  font-size: 1.15rem;
+  color: var(--docker-navy);
+}
+
+.steps p {
+  font-size: 1rem;
+}
+
+.steps p code {
+  padding: 0.1rem 0.35rem;
+  background: var(--white);
+  border: 1px solid var(--docker-line);
+  border-radius: 0.3rem;
+}
+
+.cmd {
+  display: block;
+  margin-top: auto;
+  padding: 0.7rem 0.9rem;
+  background: var(--docker-navy);
+  color: var(--white);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Por que o projeto é interessante */
+
+.section-intro {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--docker-blue);
+}
+
+.skills h3 {
+  font-size: 1.15rem;
+  color: var(--docker-navy);
+}
+
+.skills p {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+}
+
+.skills code {
+  padding: 0.1rem 0.35rem;
+  background: var(--docker-sky);
+  border: 1px solid var(--docker-line);
+  border-radius: 0.3rem;
+}
+
+/* Tecnologias */
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.stack div {
+  padding-top: 1rem;
+  border-top: 3px solid var(--docker-blue);
+}
+
+.stack dt {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--docker-navy);
+}
+
+.stack dd {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+}
+
+/* Rodapé */
+
+.footer {
+  padding: 1.75rem 0;
+  background: var(--docker-sky);
+  border-top: 1px solid var(--docker-line);
+  font-size: 0.95rem;
+  color: var(--docker-navy);
+}
+
+/* Telas menores */
+
+@media (max-width: 52rem) {
+  .hero {
+    padding-bottom: 3rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .steps,
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .container {
+    padding: 0 1.1rem;
+  }
+
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
